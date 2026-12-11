@@ -168,3 +168,28 @@ Experimental results may vary on different hardware and datasets.
 ## 📄 License
 ![License-MIT](https://img.shields.io/badge/License-MIT-yellow.svg)
 [MIT](https://opensource.org/licenses/MIT)
+
+
+## CSRF Protection
+
+open-computer-use enables CSRF protection by default.
+
+### How it works
+- Double Submit Cookie pattern
+- Cookie `XSRF-TOKEN` set on first GET
+- Must send `X-XSRF-TOKEN` header on all mutating requests
+- Automatic in Angular/React with axios/fetch interceptors
+
+### Exempt paths (safe)
+```yaml
+repo:
+  security:
+    csrf:
+      exempt-paths:
+        - /api/auth/login
+        - /api/auth/refresh
+        - /actuator/health
+```
+
+### Disable CSRF for pure API sites
+If you use only bearer tokens (no cookies), CSRF is not needed and can be disabled.
